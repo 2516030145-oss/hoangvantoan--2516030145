@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedTech - Thiết Bị Y Tế & Dụng Cụ Phục Hồi Chức Năng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #198754;
+            --dark-color: #212529;
+            --light-bg: #f8f9fa;
+            --text-muted: #6c757d;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #e7f1ff 0%, #ffffff 100%);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            color: #0a3622;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        /* Products Section */
+        .products-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            color: var(--dark-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 250px;
+            background-color: #eaeaea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-size: 48px;
+            position: relative;
+        }
+
+        /* Tạo hình minh họa bằng CSS thay cho ảnh thật */
+        .img-cpm { background: #e3faf2; color: #20c997; }
+        .img-massage { background: #fff0f6; color: #f783ac; }
+        .img-xungdien { background: #edf2ff; color: #748ffc; }
+
+        .product-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .product-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .product-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: #dc3545;
+        }
+
+        .btn-buy {
+            background-color: var(--primary-color);
+            color: #white;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-buy:hover {
+            background-color: #0b5ed7;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: #ffffff;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+        }
+
+        /* POPUP MODAL THANH TOÁN QR */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            position: relative;
+            transform: scale(0.8);
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: scale(1);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #aaa;
+            transition: var(--transition);
+        }
+
+        .close-btn:hover {
+            color: var(--dark-color);
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .payment-info {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: left;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .payment-info p {
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+
+        .payment-info strong {
+            color: #0f172a;
+            font-size: 16px;
+        }
+
+        .qr-container {
+            border: 2px solid #e2e8f0;
+            padding: 15px;
+            border-radius: 16px;
+            display: inline-block;
+            background: white;
+            margin-bottom: 15px;
+        }
+
+        .qr-img {
+            max-width: 240px;
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .modal-note {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i> MedTech
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Trang chủ</a></li>
+                <li><a href="#products">Sản phẩm</a></li>
+                <li><a href="#contact">Liên hệ</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Thiết Bị Hỗ Trợ & Phục Hồi Chức Năng Cao Cấp</h1>
+            <p>Giải pháp trị liệu, giảm đau và phục hồi vận động chuẩn y khoa ngay tại ngôi nhà của bạn. An toàn - Uy tín - Chính hãng.</p>
+        </div>
+    </section>
+
+    <section class="products-section" id="products">
+        <div class="section-title">
+            <h2>Danh Mục Sản Phẩm Nổi Bật</h2>
+        </div>
+        
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-img img-cpm">
+                    <i class="fa-solid fa-wheelchair-move"></i>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3 class="product-title">Máy Tập Phục Hồi Chức Năng CPM</h3>
+                        <p class="product-desc">Thiết bị hỗ trợ vận động khớp gối và khớp háng thụ động liên tục. Cực kỳ tối ưu cho bệnh nhân sau phẫu thuật dây chằng hoặc thay khớp.</p>
+                    </div>
+                    <div class="product-meta">
+                        <span class="product-price">14.500.000đ</span>
+                        <button class="btn-buy" onclick="openPaymentModal('Máy Tập Khớp CPM')">
+                            <i class="fa-solid fa-cart-shopping"></i> Mua ngay
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img img-massage">
+                    <i class="fa-solid fa-spa"></i>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3 class="product-title">Máy Massage Trị Liệu Cổ Vai Gáy</h3>
+                        <p class="product-desc">Công nghệ massage xung nhiệt hồng ngoại thông minh, giúp đánh tan nhanh chóng các cơn đau cơ, mệt mỏi do ngồi làm việc lâu hoặc thoái hóa.</p>
+                    </div>
+                    <div class="product-meta">
+                        <span class="product-price">1.250.000đ</span>
+                        <button class="btn-buy" onclick="openPaymentModal('Máy Massage Cổ Vai Gáy')">
+                            <i class="fa-solid fa-cart-shopping"></i> Mua ngay
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img img-xungdien">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3 class="product-title">Máy Xung Điện Trị Liệu Giảm Đau</h3>
+                        <p class="product-desc">Áp dụng công nghệ điện xung TENS chuẩn y khoa tác động trực tiếp vào dây thần kinh, giúp giảm đau thắt lưng, đau khớp không cần dùng thuốc.</p>
+                    </div>
+                    <div class="product-meta">
+                        <span class="product-price">2.100.000đ</span>
+                        <button class="btn-buy" onclick="openPaymentModal('Máy Xung Điện Trị Liệu')">
+                            <i class="fa-solid fa-cart-shopping"></i> Mua ngay
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <p>&copy; 2026 MedTech Store. Hệ thống phân phối thiết bị y tế chính hãng.</p>
+        <p style="font-size: 13px; color: #aaa; margin-top: 10px;">Hotline tư vấn: 0900.XXX.XXX</p>
+    </footer>
+
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal-box">
+            <button class="close-btn" onclick="closePaymentModal()">&times;</button>
+            <h3 class="modal-title">Thanh Toán Đơn Hàng</h3>
+            <p style="font-size: 14px; margin-bottom: 15px; color: var(--text-muted)">
+                Sản phẩm: <span id="modalProductName" style="font-weight: 600; color: var(--dark-color);"></span>
+            </p>
+            
+            <div class="payment-info">
+                <p>Ngân hàng: <strong>Techcombank</strong></p>
+                <p>Chủ tài khoản: <strong>HOANG VAN TOAN</strong></p>
+                <p>Số tài khoản: <strong>8107 2299 9999 99</strong></p>
+            </div>
+
+            <div class="qr-container">
+                <img id="qrCodeImg" class="qr-img" src="" alt="Mã QR Thanh Toán">
+            </div>
+
+            <p class="modal-note"><i class="fa-solid fa-circle-info"></i> Bạn vui lòng chụp màn hình hoặc dùng ứng dụng Ngân hàng (Mobile Banking) quét mã QR ở trên để hoàn tất chuyển khoản.</p>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('paymentModal');
+        const productNameSpan = document.getElementById('modalProductName');
+        const qrCodeImg = document.getElementById('qrCodeImg');
+
+        function openPaymentModal(productName) {
+            productNameSpan.innerText = productName;
+            
+            // Sử dụng API VietQR chính thức để tự động tạo mã QR chuẩn Napas 247 cho tài khoản của bạn
+            // Cú pháp: https://img.vietqr.io/image/<BANK_ID>-<ACCOUNT_NO>-template.jpg
+            const bankId = "Techcombank";
+            const accountNo = "81072299999999";
+            const accountName = "HOANG VAN TOAN";
+            
+            // Link ảnh QR động tự tạo chuẩn theo tài khoản Techcombank của bạn
+            qrCodeImg.src = `https://img.vietqr.io/image/${bankId}-${accountNo}-qr_only.png?accountName=${encodeURIComponent(accountName)}`;
+            
+            modal.classList.add('active');
+        }
+
+        function closePaymentModal() {
+            modal.classList.remove('active');
+        }
+
+        // Đóng popup nếu click ra ngoài vùng trắng
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closePaymentModal();
+            }
+        }
+    </script>
+</body>
+</html>
